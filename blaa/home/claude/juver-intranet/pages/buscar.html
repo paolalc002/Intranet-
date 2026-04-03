@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscar — Juver Intranet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+  <button class="menu-toggle" id="menu-toggle"><i data-lucide="menu"></i></button>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2 C8 2, 3 8, 4 16 C5 22, 10 26, 14 27 C18 26, 23 22, 24 16 C25 8, 20 2, 14 2Z" fill="white" opacity="0.9"/>
+          <path d="M14 2 C14 2, 22 6, 22 16 C22 22, 18 26, 14 27 C14 27, 14 14, 14 2Z" fill="rgba(255,255,255,0.45)"/>
+        </svg>
+        <span style="font-size:28px;font-weight:900;color:#fff;letter-spacing:-1px;">juver</span>
+      </div>
+      <div class="sidebar-tagline">Cada día exprimimos lo mejor de nosotros</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="inicio.html"><i data-lucide="home"></i> Inicio</a>
+      <a href="buscar.html" class="active"><i data-lucide="search"></i> Buscar</a>
+      <a href="noticias.html"><i data-lucide="newspaper"></i> Noticias</a>
+      <a href="vosotros.html"><i data-lucide="users"></i> Vosotros</a>
+      <a href="recursos.html"><i data-lucide="folder-open"></i> Recursos</a>
+      <a href="buzon.html"><i data-lucide="mail"></i> Buzón</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="perfil.html"><i data-lucide="user-circle"></i> Bea Cuevas</a>
+      <a href="../index.html"><i data-lucide="log-out"></i> Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="page-content">
+      
+      <div style="max-width:680px;margin:0 auto;padding-top:40px;">
+        <div style="text-align:center;margin-bottom:32px;">
+          <h1 style="font-size:28px;font-weight:900;color:var(--color-primary-dark);margin-bottom:8px;">🔍 ¿Qué estás buscando?</h1>
+          <p style="color:var(--color-text-muted);">Busca personas, documentos, noticias o recursos de Juver</p>
+        </div>
+        <div style="display:flex;gap:10px;background:#fff;border:2px solid var(--color-primary);border-radius:99px;padding:10px 20px;box-shadow:var(--shadow-md);margin-bottom:24px;">
+          <i data-lucide="search" style="width:20px;height:20px;color:var(--color-primary);flex-shrink:0;margin-top:2px;"></i>
+          <input type="text" placeholder="Buscar en Juver..." style="border:none;outline:none;width:100%;font-family:var(--font-main);font-size:16px;font-weight:600;color:var(--color-text);" oninput="doSearch(this.value)">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;justify-content:center;">
+          <span style="padding:6px 16px;background:var(--color-primary-light);color:var(--color-primary-dark);border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;">Personas</span>
+          <span style="padding:6px 16px;background:var(--color-bg);color:var(--color-text-muted);border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--color-border);">Noticias</span>
+          <span style="padding:6px 16px;background:var(--color-bg);color:var(--color-text-muted);border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--color-border);">Documentos</span>
+          <span style="padding:6px 16px;background:var(--color-bg);color:var(--color-text-muted);border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--color-border);">Recursos</span>
+        </div>
+        <div id="search-results" style="text-align:center;color:var(--color-text-muted);padding:40px;">
+          <i data-lucide="search" style="width:48px;height:48px;opacity:0.3;margin:0 auto 12px;display:block;"></i>
+          <p style="font-weight:600;">Empieza a escribir para buscar</p>
+        </div>
+      </div>
+      <script>
+        function doSearch(val) {
+          const el = document.getElementById('search-results');
+          if (!val) {
+            el.innerHTML = '<i data-lucide="search" style="width:48px;height:48px;opacity:0.3;margin:0 auto 12px;display:block;"></i><p style="font-weight:600;">Empieza a escribir para buscar</p>';
+          } else {
+            el.innerHTML = '<p style="font-size:13px;color:var(--color-text-muted);font-weight:600;">Mostrando resultados para "<b style=\'color:var(--color-primary);\'>'+val+'</b>"... <br><br><span style=\'opacity:0.5;\'>Conecta tu base de datos para ver resultados reales.</span></p>';
+          }
+          lucide.createIcons();
+        }
+      <\/script>
+    </div>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

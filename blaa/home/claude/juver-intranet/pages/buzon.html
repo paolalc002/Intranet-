@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buzón — Juver Intranet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    .buzon-layout { display: grid; grid-template-columns: 280px 1fr; gap: 20px; height: calc(100vh - 72px); }
+    .inbox-sidebar {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      overflow-y: auto;
+    }
+    .inbox-sidebar-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .inbox-sidebar-header h2 { font-size: 16px; font-weight: 800; color: var(--color-primary-dark); }
+    .compose-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 14px;
+      background: var(--color-primary);
+      color: #fff;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+    .compose-btn:hover { background: var(--color-primary-dark); }
+
+    .inbox-folder {
+      padding: 8px 12px;
+    }
+    .folder-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+    .folder-item:hover, .folder-item.active {
+      background: var(--color-primary-light);
+      color: var(--color-primary-dark);
+    }
+    .folder-count {
+      margin-left: auto;
+      background: var(--color-primary);
+      color: #fff;
+      border-radius: 99px;
+      padding: 1px 8px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .message-list { background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border); overflow-y: auto; }
+    .message-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--color-border);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .message-item:hover { background: var(--color-bg); }
+    .message-item.unread { background: var(--color-primary-light); }
+    .message-item.unread .msg-subject { font-weight: 900; color: var(--color-primary-dark); }
+
+    .msg-av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .msg-body { flex: 1; min-width: 0; }
+    .msg-from { font-size: 13px; font-weight: 800; color: var(--color-text); margin-bottom: 2px; }
+    .msg-subject { font-size: 13px; font-weight: 600; color: var(--color-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .msg-preview { font-size: 12px; color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .msg-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+    .msg-time { font-size: 11px; color: var(--color-text-muted); }
+    .unread-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); }
+
+    @media (max-width: 900px) {
+      .buzon-layout { grid-template-columns: 1fr; height: auto; }
+      .inbox-sidebar { height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <button class="menu-toggle" id="menu-toggle"><i data-lucide="menu"></i></button>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2 C8 2, 3 8, 4 16 C5 22, 10 26, 14 27 C18 26, 23 22, 24 16 C25 8, 20 2, 14 2Z" fill="white" opacity="0.9"/>
+          <path d="M14 2 C14 2, 22 6, 22 16 C22 22, 18 26, 14 27 C14 27, 14 14, 14 2Z" fill="rgba(255,255,255,0.45)"/>
+        </svg>
+        <span style="font-size:28px;font-weight:900;color:#fff;letter-spacing:-1px;">juver</span>
+      </div>
+      <div class="sidebar-tagline">Cada día exprimimos lo mejor de nosotros</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="inicio.html"><i data-lucide="home"></i> Inicio</a>
+      <a href="buscar.html"><i data-lucide="search"></i> Buscar</a>
+      <a href="noticias.html"><i data-lucide="newspaper"></i> Noticias</a>
+      <a href="vosotros.html"><i data-lucide="users"></i> Vosotros</a>
+      <a href="recursos.html"><i data-lucide="folder-open"></i> Recursos</a>
+      <a href="buzon.html" class="active"><i data-lucide="mail"></i> Buzón</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="perfil.html"><i data-lucide="user-circle"></i> Bea Cuevas</a>
+      <a href="../index.html"><i data-lucide="log-out"></i> Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="page-content">
+      <div class="buzon-layout">
+
+        <!-- Inbox sidebar -->
+        <div class="inbox-sidebar">
+          <div class="inbox-sidebar-header">
+            <h2>✉️ Buzón</h2>
+            <button class="compose-btn"><i data-lucide="edit-3" style="width:13px;height:13px;"></i> Nuevo</button>
+          </div>
+          <div class="inbox-folder">
+            <div class="folder-item active"><i data-lucide="inbox" style="width:16px;height:16px;"></i> Recibidos <span class="folder-count">3</span></div>
+            <div class="folder-item"><i data-lucide="send" style="width:16px;height:16px;"></i> Enviados</div>
+            <div class="folder-item"><i data-lucide="file" style="width:16px;height:16px;"></i> Borradores <span class="folder-count">1</span></div>
+            <div class="folder-item"><i data-lucide="star" style="width:16px;height:16px;"></i> Destacados</div>
+            <div class="folder-item"><i data-lucide="trash-2" style="width:16px;height:16px;"></i> Papelera</div>
+          </div>
+        </div>
+
+        <!-- Message list -->
+        <div class="message-list">
+          <div class="message-item unread">
+            <img class="msg-av" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=80&q=80" alt="">
+            <div class="msg-body">
+              <div class="msg-from">Sofía Ruiz (CEO)</div>
+              <div class="msg-subject">Reunión trimestral — Agenda para el 15 de mayo</div>
+              <div class="msg-preview">Hola equipo, os adjunto la agenda de la reunión del próximo trimestre. Por favor revisad los puntos antes de...</div>
+            </div>
+            <div class="msg-meta">
+              <span class="msg-time">10:32</span>
+              <div class="unread-dot"></div>
+            </div>
+          </div>
+          <div class="message-item unread">
+            <img class="msg-av" src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=80&q=80" alt="">
+            <div class="msg-body">
+              <div class="msg-from">Marta Pérez (RRHH)</div>
+              <div class="msg-subject">Nuevos cursos de formación disponibles</div>
+              <div class="msg-preview">Nos complace anunciar que el catálogo formativo 2026 ya está disponible. Tienes hasta el 30 de abril para inscribirte en...</div>
+            </div>
+            <div class="msg-meta">
+              <span class="msg-time">Ayer</span>
+              <div class="unread-dot"></div>
+            </div>
+          </div>
+          <div class="message-item unread">
+            <img class="msg-av" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="">
+            <div class="msg-body">
+              <div class="msg-from">Ana Rodríguez (Marketing)</div>
+              <div class="msg-subject">Revisión de materiales — Nueva campaña Verano</div>
+              <div class="msg-preview">Bea, ¿puedes revisar los artes finales de la campaña Exprime el Verano? Necesito tu visto bueno antes del viernes...</div>
+            </div>
+            <div class="msg-meta">
+              <span class="msg-time">Ayer</span>
+              <div class="unread-dot"></div>
+            </div>
+          </div>
+          <div class="message-item">
+            <img class="msg-av" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="">
+            <div class="msg-body">
+              <div class="msg-from">Carlos López (I+D)</div>
+              <div class="msg-subject">Informe de desarrollo — Nueva gama tropical</div>
+              <div class="msg-preview">Os comparto el informe preliminar de la nueva gama tropical que estamos desarrollando. Los resultados del panel de cata han sido muy positivos...</div>
+            </div>
+            <div class="msg-meta">
+              <span class="msg-time">Lun</span>
+            </div>
+          </div>
+          <div class="message-item">
+            <img class="msg-av" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt="">
+            <div class="msg-body">
+              <div class="msg-from">Diego Fernández (Ops)</div>
+              <div class="msg-subject">Actualización de sistemas — Mantenimiento programado</div>
+              <div class="msg-preview">Os informamos que el próximo sábado realizaremos mantenimiento en los sistemas entre las 22:00 y las 06:00h...</div>
+            </div>
+            <div class="msg-meta">
+              <span class="msg-time">Vie</span>
+            </div>
+          </div>
+          <div class="message-item">
+            <img class="msg-av" src="https://images.unsplash.com/photo-1463453091185-61582044d556?w=80&q=80" alt="">
+            <div class="msg-body">
+              <div class="msg-from">Miguel Castro (CFO)</div>
+              <div class="msg-subject">Cierre contable Q1 — Resultados excelentes</div>
+              <div class="msg-preview">Enhorabuena a todos. Hemos cerrado el primer trimestre con un 18% por encima de las previsiones. Más detalles en el informe adjunto...</div>
+            </div>
+            <div class="msg-meta">
+              <span class="msg-time">10 Abr</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

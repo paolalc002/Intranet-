@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noticias — Juver Intranet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    .news-hero {
+      background: linear-gradient(135deg, #1a5f5f, #2B8A8A);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      color: #fff;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .news-hero-img {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 50%;
+      object-fit: cover;
+      opacity: 0.35;
+    }
+    .news-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(26,95,95,0.95) 45%, transparent 100%);
+    }
+    .news-hero-content { position: relative; z-index: 1; }
+    .news-hero-content .tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border-radius: 99px;
+      padding: 4px 14px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .news-hero-content h1 {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .news-hero-content p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+      max-width: 480px;
+      margin-bottom: 18px;
+    }
+    .news-hero-content .btn-white {
+      display: inline-block;
+      padding: 10px 24px;
+      background: #fff;
+      color: var(--color-primary-dark);
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .news-hero-content .btn-white:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+
+    .news-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .news-toolbar h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+    }
+
+    .news-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 7px 16px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 2px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+
+    .upload-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--color-primary);
+      color: #fff;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+    .upload-btn:hover { background: var(--color-primary-dark); }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .news-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--color-border);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .news-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+    .news-card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .news-card-body { padding: 16px; }
+
+    .news-card-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--color-primary-light);
+      color: var(--color-primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .news-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-text);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .news-card-excerpt {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .news-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    .news-card-author {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .news-card-author img {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* EMPTY STATE for adding news */
+    .add-news-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      border: 2px dashed var(--color-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 40px;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 200px;
+      color: var(--color-text-muted);
+    }
+    .add-news-card:hover {
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+    .add-news-card span { font-size: 14px; font-weight: 700; }
+
+    /* MODAL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      margin-bottom: 20px;
+    }
+    .modal label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--color-text-muted);
+      margin-bottom: 5px;
+      margin-top: 14px;
+    }
+    .modal input, .modal textarea, .modal select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--color-border);
+      font-family: var(--font-main);
+      font-size: 14px;
+      color: var(--color-text);
+      outline: none;
+      transition: var(--transition);
+    }
+    .modal input:focus, .modal textarea:focus { border-color: var(--color-primary); }
+    .modal textarea { min-height: 100px; resize: vertical; }
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      justify-content: flex-end;
+    }
+    .btn-cancel {
+      padding: 10px 20px;
+      border-radius: 99px;
+      background: var(--color-bg);
+      color: var(--color-text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1.5px solid var(--color-border);
+      transition: var(--transition);
+    }
+    .btn-cancel:hover { background: var(--color-border); }
+    .btn-save {
+      padding: 10px 24px;
+      border-radius: 99px;
+      background: var(--color-primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+    .btn-save:hover { background: var(--color-primary-dark); }
+  </style>
+</head>
+<body>
+  <button class="menu-toggle" id="menu-toggle"><i data-lucide="menu"></i></button>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2 C8 2, 3 8, 4 16 C5 22, 10 26, 14 27 C18 26, 23 22, 24 16 C25 8, 20 2, 14 2Z" fill="white" opacity="0.9"/>
+          <path d="M14 2 C14 2, 22 6, 22 16 C22 22, 18 26, 14 27 C14 27, 14 14, 14 2Z" fill="rgba(255,255,255,0.45)"/>
+        </svg>
+        <span style="font-size:28px;font-weight:900;color:#fff;letter-spacing:-1px;">juver</span>
+      </div>
+      <div class="sidebar-tagline">Cada día exprimimos lo mejor de nosotros</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="inicio.html"><i data-lucide="home"></i> Inicio</a>
+      <a href="buscar.html"><i data-lucide="search"></i> Buscar</a>
+      <a href="noticias.html" class="active"><i data-lucide="newspaper"></i> Noticias</a>
+      <a href="vosotros.html"><i data-lucide="users"></i> Vosotros</a>
+      <a href="recursos.html"><i data-lucide="folder-open"></i> Recursos</a>
+      <a href="buzon.html"><i data-lucide="mail"></i> Buzón</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="perfil.html"><i data-lucide="user-circle"></i> Bea Cuevas</a>
+      <a href="../index.html"><i data-lucide="log-out"></i> Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="page-content">
+
+      <!-- Hero -->
+      <div class="news-hero">
+        <img class="news-hero-img" src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=800&q=80" alt="">
+        <div class="news-hero-overlay"></div>
+        <div class="news-hero-content">
+          <div class="tag">🍊 Noticias principales</div>
+          <h1>¡Nueva línea Exprime el Verano!</h1>
+          <p>Ya está aquí la gama más fresca y atrevida de Juver. Dale un boost de energía a tus días con nuestros nuevos sabores.</p>
+          <a href="#" class="btn-white">Leer más</a>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="news-toolbar">
+        <h2>Todas las noticias</h2>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div class="news-filters">
+            <button class="filter-btn active" onclick="filterNews(this,'all')">Todas</button>
+            <button class="filter-btn" onclick="filterNews(this,'empresa')">Empresa</button>
+            <button class="filter-btn" onclick="filterNews(this,'producto')">Producto</button>
+            <button class="filter-btn" onclick="filterNews(this,'rrhh')">RRHH</button>
+          </div>
+          <button class="upload-btn" onclick="document.getElementById('news-modal').classList.add('open')">
+            <i data-lucide="plus" style="width:16px;height:16px;"></i> Nueva noticia
+          </button>
+        </div>
+      </div>
+
+      <!-- News Grid -->
+      <div class="news-grid" id="news-grid">
+
+        <div class="news-card" data-cat="producto">
+          <img class="news-card-img" src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=400&q=80" alt="">
+          <div class="news-card-body">
+            <span class="news-card-tag">Producto</span>
+            <div class="news-card-title">Exprime el Verano: La nueva colección ya disponible</div>
+            <div class="news-card-excerpt">Juver lanza su colección más refrescante del año con sabores tropicales y frutas de temporada que te harán disfrutar cada sorbo.</div>
+            <div class="news-card-footer">
+              <div class="news-card-author">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&q=80" alt="">
+                Marketing
+              </div>
+              <span>15 Abr 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="news-card" data-cat="empresa">
+          <img class="news-card-img" src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=80" alt="">
+          <div class="news-card-body">
+            <span class="news-card-tag" style="background:#fff3e0;color:#e65100;">Empresa</span>
+            <div class="news-card-title">Resultados Q1 2026: Superamos nuestros objetivos</div>
+            <div class="news-card-excerpt">El primer trimestre del año ha sido excepcional para Juver. Hemos superado nuestras previsiones de ventas en un 18% gracias al esfuerzo de todo el equipo.</div>
+            <div class="news-card-footer">
+              <div class="news-card-author">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="">
+                Dirección
+              </div>
+              <span>10 Abr 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="news-card" data-cat="rrhh">
+          <img class="news-card-img" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=400&q=80" alt="">
+          <div class="news-card-body">
+            <span class="news-card-tag" style="background:#e8f5e9;color:#2e7d32;">RRHH</span>
+            <div class="news-card-title">Plan de formación 2026: Nuevos cursos disponibles</div>
+            <div class="news-card-excerpt">Hemos ampliado nuestro catálogo formativo con más de 30 nuevos cursos en liderazgo, innovación y bienestar digital para todos los empleados.</div>
+            <div class="news-card-footer">
+              <div class="news-card-author">
+                <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=60&q=80" alt="">
+                RRHH
+              </div>
+              <span>5 Abr 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add card -->
+        <div class="add-news-card" onclick="document.getElementById('news-modal').classList.add('open')">
+          <i data-lucide="plus-circle" style="width:40px;height:40px;opacity:0.4;"></i>
+          <span>Publicar nueva noticia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal nueva noticia -->
+  <div class="modal-backdrop" id="news-modal">
+    <div class="modal">
+      <h3>📰 Nueva noticia</h3>
+      <label>Título</label>
+      <input type="text" placeholder="Título de la noticia" id="news-title">
+      <label>Categoría</label>
+      <select id="news-cat">
+        <option value="empresa">Empresa</option>
+        <option value="producto">Producto</option>
+        <option value="rrhh">RRHH</option>
+      </select>
+      <label>Resumen</label>
+      <textarea placeholder="Escribe el contenido de la noticia..." id="news-body"></textarea>
+      <label>Imagen (URL)</label>
+      <input type="text" placeholder="https://..." id="news-img">
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="document.getElementById('news-modal').classList.remove('open')">Cancelar</button>
+        <button class="btn-save" onclick="publishNews()">Publicar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    lucide.createIcons();
+
+    function filterNews(btn, cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.news-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function publishNews() {
+      const title = document.getElementById('news-title').value.trim();
+      const body = document.getElementById('news-body').value.trim();
+      const cat = document.getElementById('news-cat').value;
+      const imgUrl = document.getElementById('news-img').value.trim() ||
+        'https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=400&q=80';
+
+      if (!title || !body) return;
+
+      const catLabels = { empresa: 'Empresa', producto: 'Producto', rrhh: 'RRHH' };
+      const catColors = { empresa: 'background:#fff3e0;color:#e65100;', producto: 'background:var(--color-primary-light);color:var(--color-primary-dark);', rrhh: 'background:#e8f5e9;color:#2e7d32;' };
+
+      const card = document.createElement('div');
+      card.className = 'news-card';
+      card.dataset.cat = cat;
+      card.innerHTML = `
+        <img class="news-card-img" src="${imgUrl}" alt="" onerror="this.src='https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=400&q=80'">
+        <div class="news-card-body">
+          <span class="news-card-tag" style="${catColors[cat]}">${catLabels[cat]}</span>
+          <div class="news-card-title">${title}</div>
+          <div class="news-card-excerpt">${body}</div>
+          <div class="news-card-footer">
+            <div class="news-card-author">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&q=80" alt="">Bea Cuevas
+            </div>
+            <span>Ahora</span>
+          </div>
+        </div>`;
+
+      const grid = document.getElementById('news-grid');
+      const addCard = grid.querySelector('.add-news-card');
+      grid.insertBefore(card, addCard);
+      document.getElementById('news-modal').classList.remove('open');
+      document.getElementById('news-title').value = '';
+      document.getElementById('news-body').value = '';
+      document.getElementById('news-img').value = '';
+      lucide.createIcons();
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('news-modal').addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('open');
+    });
+  </script>
+</body>
+</html>

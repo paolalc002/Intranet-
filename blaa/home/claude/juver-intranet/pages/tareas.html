@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tareas — Juver Intranet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+  <button class="menu-toggle" id="menu-toggle"><i data-lucide="menu"></i></button>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2 C8 2, 3 8, 4 16 C5 22, 10 26, 14 27 C18 26, 23 22, 24 16 C25 8, 20 2, 14 2Z" fill="white" opacity="0.9"/>
+          <path d="M14 2 C14 2, 22 6, 22 16 C22 22, 18 26, 14 27 C14 27, 14 14, 14 2Z" fill="rgba(255,255,255,0.45)"/>
+        </svg>
+        <span style="font-size:28px;font-weight:900;color:#fff;letter-spacing:-1px;">juver</span>
+      </div>
+      <div class="sidebar-tagline">Cada día exprimimos lo mejor de nosotros</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="inicio.html" class="active"><i data-lucide="home"></i> Inicio</a>
+      <a href="buscar.html"><i data-lucide="search"></i> Buscar</a>
+      <a href="noticias.html"><i data-lucide="newspaper"></i> Noticias</a>
+      <a href="vosotros.html"><i data-lucide="users"></i> Vosotros</a>
+      <a href="recursos.html"><i data-lucide="folder-open"></i> Recursos</a>
+      <a href="buzon.html"><i data-lucide="mail"></i> Buzón</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="perfil.html"><i data-lucide="user-circle"></i> Bea Cuevas</a>
+      <a href="../index.html"><i data-lucide="log-out"></i> Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="page-content">
+      
+      <div style="max-width:800px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+          <h1 style="font-size:22px;font-weight:900;color:var(--color-primary-dark);">✅ Mis tareas</h1>
+          <button onclick="addTask()" style="display:flex;align-items:center;gap:8px;padding:10px 20px;background:var(--color-primary);color:#fff;border-radius:99px;font-size:13px;font-weight:700;border:none;cursor:pointer;">
+            <i data-lucide="plus" style="width:16px;height:16px;"></i> Nueva tarea
+          </button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;" id="task-list">
+          <div class="task-item" data-done="false">
+            <input type="checkbox" class="task-check" onchange="toggleTask(this)">
+            <div class="task-content">
+              <div class="task-title">Revisar materiales campaña Verano</div>
+              <div class="task-meta"><span style="background:#fff3e0;color:#e65100;padding:2px 10px;border-radius:99px;font-size:10px;font-weight:700;">Marketing</span> · Vence el 18 Abr</div>
+            </div>
+            <button class="task-del" onclick="this.closest('.task-item').remove()"><i data-lucide="x" style="width:14px;height:14px;"></i></button>
+          </div>
+          <div class="task-item" data-done="false">
+            <input type="checkbox" class="task-check" onchange="toggleTask(this)">
+            <div class="task-content">
+              <div class="task-title">Inscribirse en curso de liderazgo</div>
+              <div class="task-meta"><span style="background:#e8f5e9;color:#2e7d32;padding:2px 10px;border-radius:99px;font-size:10px;font-weight:700;">Formación</span> · Vence el 30 Abr</div>
+            </div>
+            <button class="task-del" onclick="this.closest('.task-item').remove()"><i data-lucide="x" style="width:14px;height:14px;"></i></button>
+          </div>
+          <div class="task-item" data-done="true" style="opacity:0.5;">
+            <input type="checkbox" class="task-check" checked onchange="toggleTask(this)">
+            <div class="task-content">
+              <div class="task-title" style="text-decoration:line-through;">Enviar informe mensual a dirección</div>
+              <div class="task-meta">Completada</div>
+            </div>
+            <button class="task-del" onclick="this.closest('.task-item').remove()"><i data-lucide="x" style="width:14px;height:14px;"></i></button>
+          </div>
+        </div>
+      </div>
+      <style>
+        .task-item { display:flex;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:14px 18px;border:1px solid var(--color-border);box-shadow:var(--shadow-sm); }
+        .task-check { width:18px;height:18px;accent-color:var(--color-primary);cursor:pointer;flex-shrink:0; }
+        .task-content { flex:1; }
+        .task-title { font-size:14px;font-weight:700;color:var(--color-text);margin-bottom:4px; }
+        .task-meta { font-size:11px;color:var(--color-text-muted); }
+        .task-del { background:none;border:none;color:var(--color-text-muted);cursor:pointer;opacity:0;transition:opacity 0.2s;padding:4px; }
+        .task-item:hover .task-del { opacity:1; }
+      </style>
+      <script>
+        function toggleTask(cb) {
+          const item = cb.closest('.task-item');
+          const title = item.querySelector('.task-title');
+          if (cb.checked) { item.style.opacity='0.5'; title.style.textDecoration='line-through'; }
+          else { item.style.opacity='1'; title.style.textDecoration=''; }
+        }
+        function addTask() {
+          const name = prompt('Nombre de la tarea:');
+          if (!name) return;
+          const list = document.getElementById('task-list');
+          const div = document.createElement('div');
+          div.className = 'task-item';
+          div.innerHTML = '<input type="checkbox" class="task-check" onchange="toggleTask(this)"><div class="task-content"><div class="task-title">'+name+'</div><div class="task-meta">Sin fecha</div></div><button class="task-del" onclick="this.closest(\'.task-item\').remove()"><i data-lucide="x" style="width:14px;height:14px;"></i></button>';
+          list.appendChild(div);
+          lucide.createIcons();
+        }
+      <\/script>
+    </div>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

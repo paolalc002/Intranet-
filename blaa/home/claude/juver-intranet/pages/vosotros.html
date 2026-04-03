@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vosotros — Juver Intranet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-header h1 { font-size: 22px; font-weight: 900; color: var(--color-primary-dark); }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 99px;
+      padding: 9px 18px;
+      min-width: 260px;
+    }
+    .search-bar input {
+      border: none;
+      outline: none;
+      font-family: var(--font-main);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text);
+      background: transparent;
+      width: 100%;
+    }
+    .search-bar input::placeholder { color: var(--color-text-muted); }
+    .search-bar i { color: var(--color-text-muted); flex-shrink: 0; }
+
+    .dept-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .dept-btn {
+      padding: 7px 18px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 2px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .dept-btn.active, .dept-btn:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+
+    .highlight-banner {
+      background: linear-gradient(135deg, #1a5f5f, #2B8A8A);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 28px;
+      color: #fff;
+    }
+    .highlight-banner-info h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .highlight-banner-info p { font-size: 13px; opacity: 0.8; }
+    .highlight-avatars { display: flex; }
+    .highlight-avatars img {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,0.5);
+      margin-left: -12px;
+    }
+    .highlight-avatars img:first-child { margin-left: 0; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .team-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      padding: 24px 16px;
+      text-align: center;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--color-primary-light); }
+
+    .team-card img {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 12px;
+      border: 3px solid var(--color-primary-light);
+      transition: border-color 0.2s;
+    }
+    .team-card:hover img { border-color: var(--color-primary); }
+
+    .team-card .name { font-size: 14px; font-weight: 800; color: var(--color-text); margin-bottom: 4px; }
+    .team-card .role { font-size: 12px; color: var(--color-text-muted); margin-bottom: 10px; }
+    .team-card .dept-tag {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--color-primary-light);
+      color: var(--color-primary-dark);
+    }
+    .team-card .contact-icons {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .contact-icon {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--color-bg);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-primary);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .contact-icon:hover { background: var(--color-primary); color: #fff; }
+  </style>
+</head>
+<body>
+  <button class="menu-toggle" id="menu-toggle"><i data-lucide="menu"></i></button>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2 C8 2, 3 8, 4 16 C5 22, 10 26, 14 27 C18 26, 23 22, 24 16 C25 8, 20 2, 14 2Z" fill="white" opacity="0.9"/>
+          <path d="M14 2 C14 2, 22 6, 22 16 C22 22, 18 26, 14 27 C14 27, 14 14, 14 2Z" fill="rgba(255,255,255,0.45)"/>
+        </svg>
+        <span style="font-size:28px;font-weight:900;color:#fff;letter-spacing:-1px;">juver</span>
+      </div>
+      <div class="sidebar-tagline">Cada día exprimimos lo mejor de nosotros</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="inicio.html"><i data-lucide="home"></i> Inicio</a>
+      <a href="buscar.html"><i data-lucide="search"></i> Buscar</a>
+      <a href="noticias.html"><i data-lucide="newspaper"></i> Noticias</a>
+      <a href="vosotros.html" class="active"><i data-lucide="users"></i> Vosotros</a>
+      <a href="recursos.html"><i data-lucide="folder-open"></i> Recursos</a>
+      <a href="buzon.html"><i data-lucide="mail"></i> Buzón</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="perfil.html"><i data-lucide="user-circle"></i> Bea Cuevas</a>
+      <a href="../index.html"><i data-lucide="log-out"></i> Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="page-content">
+
+      <div class="section-header">
+        <h1>👥 Vosotros</h1>
+        <div class="search-bar">
+          <i data-lucide="search" style="width:16px;height:16px;"></i>
+          <input type="text" placeholder="Buscar persona o departamento..." oninput="filterTeam(this.value)">
+        </div>
+      </div>
+
+      <!-- New hire banner -->
+      <div class="highlight-banner">
+        <div class="highlight-avatars">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80" alt="">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="">
+        </div>
+        <div class="highlight-banner-info">
+          <h3>🎉 ¡Bienvenidos a Juver!</h3>
+          <p>Juan Martín (I+D), Laura Gómez (Marketing) y Rafa Torres (Comercial) se unen a nuestra familia este mes.</p>
+        </div>
+      </div>
+
+      <!-- Dept filters -->
+      <div class="dept-filters">
+        <button class="dept-btn active" onclick="filterDept(this,'all')">Todos</button>
+        <button class="dept-btn" onclick="filterDept(this,'marketing')">Marketing</button>
+        <button class="dept-btn" onclick="filterDept(this,'id')">I+D</button>
+        <button class="dept-btn" onclick="filterDept(this,'comercial')">Comercial</button>
+        <button class="dept-btn" onclick="filterDept(this,'rrhh')">RRHH</button>
+        <button class="dept-btn" onclick="filterDept(this,'ops')">Operaciones</button>
+        <button class="dept-btn" onclick="filterDept(this,'dir')">Dirección</button>
+      </div>
+
+      <!-- Team grid -->
+      <div class="team-grid" id="team-grid">
+        <!-- cards injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    const team = [
+      { name: 'Beatriz Cuevas', role: 'Diseñadora Gráfica', dept: 'marketing', img: 'photo-1494790108377-be9c29b29330' },
+      { name: 'Juan Martín', role: 'Investigador', dept: 'id', img: 'photo-1472099645785-5658abf4ff4e', isNew: true },
+      { name: 'Laura Gómez', role: 'Social Media', dept: 'marketing', img: 'photo-1531746020798-e6953c6e8e04', isNew: true },
+      { name: 'Rafa Torres', role: 'Responsable Comercial', dept: 'comercial', img: 'photo-1507003211169-0a1dd7228f2d', isNew: true },
+      { name: 'Ana Rodríguez', role: 'Directora de Marketing', dept: 'marketing', img: 'photo-1438761681033-6461ffad8d80' },
+      { name: 'Carlos López', role: 'Director I+D', dept: 'id', img: 'photo-1506794778202-cad84cf45f1d' },
+      { name: 'Marta Pérez', role: 'RRHH Manager', dept: 'rrhh', img: 'photo-1487412720507-e7ab37603c6f' },
+      { name: 'Diego Fernández', role: 'Operations Lead', dept: 'ops', img: 'photo-1500648767791-00dcc994a43e' },
+      { name: 'Sofía Ruiz', role: 'CEO', dept: 'dir', img: 'photo-1517841905240-472988babdf9' },
+      { name: 'Miguel Castro', role: 'CFO', dept: 'dir', img: 'photo-1463453091185-61582044d556' },
+      { name: 'Patricia Sánchez', role: 'Brand Manager', dept: 'marketing', img: 'photo-1534528741775-53994a69daeb' },
+      { name: 'Álvaro Moreno', role: 'Comercial Sur', dept: 'comercial', img: 'photo-1506794778202-cad84cf45f1d' },
+    ];
+
+    const deptLabels = { marketing: 'Marketing', id: 'I+D', comercial: 'Comercial', rrhh: 'RRHH', ops: 'Operaciones', dir: 'Dirección' };
+    const deptColors = {
+      marketing: 'background:#fff3e0;color:#e65100;',
+      id: 'background:var(--color-primary-light);color:var(--color-primary-dark);',
+      comercial: 'background:#fce4ec;color:#c62828;',
+      rrhh: 'background:#e8f5e9;color:#2e7d32;',
+      ops: 'background:#e3f2fd;color:#1565c0;',
+      dir: 'background:#f3e5f5;color:#6a1b9a;',
+    };
+
+    let currentDept = 'all';
+
+    function renderTeam(filter = '') {
+      const grid = document.getElementById('team-grid');
+      grid.innerHTML = '';
+      team
+        .filter(p => (currentDept === 'all' || p.dept === currentDept))
+        .filter(p => !filter || p.name.toLowerCase().includes(filter.toLowerCase()) || deptLabels[p.dept].toLowerCase().includes(filter.toLowerCase()))
+        .forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'team-card';
+          card.innerHTML = `
+            <img src="https://images.unsplash.com/${p.img}?w=150&q=80&auto=format&fit=crop" alt="${p.name}">
+            ${p.isNew ? '<span style="background:#e8f5e9;color:#2e7d32;font-size:10px;font-weight:800;padding:2px 10px;border-radius:99px;margin-bottom:6px;display:inline-block;">✨ Nuevo</span>' : ''}
+            <div class="name">${p.name}</div>
+            <div class="role">${p.role}</div>
+            <span class="dept-tag" style="${deptColors[p.dept]}">${deptLabels[p.dept]}</span>
+            <div class="contact-icons">
+              <div class="contact-icon"><i data-lucide="mail" style="width:14px;height:14px;"></i></div>
+              <div class="contact-icon"><i data-lucide="message-circle" style="width:14px;height:14px;"></i></div>
+              <div class="contact-icon"><i data-lucide="phone" style="width:14px;height:14px;"></i></div>
+            </div>`;
+          grid.appendChild(card);
+        });
+      lucide.createIcons();
+    }
+
+    function filterDept(btn, dept) {
+      document.querySelectorAll('.dept-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentDept = dept;
+      renderTeam();
+    }
+
+    function filterTeam(val) { renderTeam(val); }
+
+    renderTeam();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
